@@ -81,7 +81,7 @@ export class NewsController {
     try {
       return sendResult(
         res,
-        await newsService.category(req.params.category, options(req))
+        await newsService.category(String(req.params.category), options(req))
       );
     } catch {
       return failure(res, "Failed to fetch category news", 502);
@@ -92,7 +92,7 @@ export class NewsController {
     try {
       return sendResult(
         res,
-        await newsService.bySource(req.params.source, options(req))
+        await newsService.bySource(String(req.params.source), options(req))
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Source error";

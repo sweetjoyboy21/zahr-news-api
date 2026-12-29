@@ -1,11 +1,13 @@
 export type NewsRegion = "national" | "international";
 
 export interface NewsItem {
+  id: string;
   title: string;
   description: string | null;
   imageUrl: string | null;
   url: string;
   source: string;
+  sourceId: string;
   author: string | null;
   category: string | null;
   publishedAt: string | null;
@@ -17,11 +19,4 @@ export interface NewsQuery {
   limit?: number;
   category?: string;
   keyword?: string;
-}
-
-export interface NewsResult {
-  data: NewsItem[];
-  total: number;
-  page: number;
-  limit: number;
 }

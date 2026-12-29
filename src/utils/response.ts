@@ -1,5 +1,4 @@
 import { Response } from "express";
-import { ApiResponse } from "../types/api";
 
 export function success<T>(
   res: Response,
@@ -9,29 +8,29 @@ export function success<T>(
     total?: number;
     page?: number;
     limit?: number;
+    totalPages?: number;
   } = {}
 ) {
-  const response: ApiResponse<T> = {
+  return res.status(200).json({
     status: true,
     message: options.message || "Success",
     ...(options.total !== undefined && { total: options.total }),
     ...(options.page !== undefined && { page: options.page }),
     ...(options.limit !== undefined && { limit: options.limit }),
+    ...(options.totalPages !== undefined && {
+      totalPages: options.totalPages
+    }),
     data
-  };
-
-  return res.status(200).json(response);
+  });
 }
 
-export function error(
+export function failure(
   res: Response,
   message: string,
-  statusCode = 500,
-  details?: string
+  statusCode = 500
 ) {
   return res.status(statusCode).json({
     status: false,
-    message,
-    ...(details && { error: details })
+    message
   });
 }

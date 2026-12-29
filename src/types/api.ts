@@ -6,9 +6,3 @@ export interface ApiResponse<T> {
   limit?: number;
   data: T;
 }
-
-export interface ApiError {
-  status: false;
-  message: string;
-  error?: string;
-}
